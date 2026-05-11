@@ -1,0 +1,24 @@
+{
+  "name": "opengantt",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun --filter @opengantt/web dev",
+    "build": "bun --filter @opengantt/core build && bun --filter @opengantt/gantt build && bun --filter @opengantt/web build",
+    "start": "bun --filter @opengantt/web start",
+    "lint": "bun --filter '*' lint",
+    "test": "bun --filter @opengantt/core test",
+    "typecheck": "bun --filter '*' typecheck"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.8",
+    "playwright": "^1.59.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14"
+  }
+}

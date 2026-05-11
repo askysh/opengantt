@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-surface: #fefae8;
+  --color-surface-container: #f2eedd;
+  --color-surface-container-low: #f8f4e3;
+  --color-surface-container-high: #ece8d8;
+  --color-outline: #78776f;
+  --color-outline-variant: #c9c7bd;
+  --color-primary-custom: #5f5f54;
+  --color-primary-container: #9a998c;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-stone-900 font-sans antialiased;
+  }
+}
+
+.gantt-grid {
+  background-image: 
+    linear-gradient(to right, #e5e5e5 1px, transparent 1px),
+    linear-gradient(to bottom, #f0f0f0 1px, transparent 1px);
+  background-size: 80px 100%, 100% 28px;
+}
+
+.gantt-grid-combined {
+  background-image: 
+    linear-gradient(to right, #e5e5e5 1px, transparent 1px);
+  background-size: 80px 100%;
+}
+

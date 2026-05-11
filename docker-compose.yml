@@ -1,0 +1,30 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - postgres
+    ports:
+      - "${PORT:-3010}:${PORT:-3010}"
+    environment:
+      PORT: ${PORT:-3010}
+      DATABASE_URL: postgres://opengantt:opengantt@postgres:5432/opengantt
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3010}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-replace-me}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: opengantt
+      POSTGRES_USER: opengantt
+      POSTGRES_PASSWORD: opengantt
+    volumes:
+      - opengantt_pg:/var/lib/postgresql/data
+
+volumes:
+  opengantt_pg:

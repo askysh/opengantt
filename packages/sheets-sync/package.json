@@ -1,0 +1,19 @@
+{
+  "name": "@opengantt/sheets-sync",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "biome check src",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "googleapis": "^166.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

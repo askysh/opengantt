@@ -1,0 +1,12 @@
+node_modules
+.next
+dist
+build
+coverage
+.git
+.env
+.env.local
+apps/web/.next
+apps/web/tsconfig.tsbuildinfo
+ganttdraft/node_modules
+empty-states---ganttdraft/node_modules
